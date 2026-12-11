@@ -1,0 +1,20 @@
+{
+  "version": "0.2",
+  "dictionaryDefinitions": [],
+  "dictionaries": [],
+  "language": "en",
+  "words": [
+    "evals",
+    "frontmatter",
+    "Gangstarr",
+    "pycache",
+    "venv",
+    "xvzm"
+  ],
+  "ignoreWords": [],
+  "import": [],
+  "ignorePaths": [
+    "node_modules",
+    "**/node_modules/**"
+  ]
+}

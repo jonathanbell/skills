@@ -3,8 +3,8 @@
 Extended notes for the `lighthouse-weather-report` skill. Read this when a token
 in a report does not fit the common cases in SKILL.md.
 
-Official source (codes only; does not cover the trailing `E` or barometric
-remarks): Environment Canada, "Decode information for lighthouse reports".
+Environment Canada documents the standard and supplementary groups in
+[Decode information for lighthouse reports](https://www.canada.ca/en/environment-climate-change/services/general-marine-weather-information/understanding-forecasts/decode-information-lighthouse-reports.html).
 
 ## Contents
 - Standard 9-group report - field-by-field
@@ -24,7 +24,7 @@ dropped, so decode by shape rather than by position.
 |-------|-------|-------|
 | 1 | Station name | The row label, not part of the string |
 | 2 | Sky condition | CLR, PC/PT CLDY, CLDY, OVC, -X, X |
-| 3 | Visibility | Nautical miles (nm); trailing `F` = fog; fractions allowed |
+| 3 | Visibility | Report the value in `nm`, including fractions. A trailing `F` indicates fog. |
 | 4 | Weather elements | Optional; R/RW/S/SW/L/F/T/A with +/- intensity |
 | 5 | Wind direction | 8 compass points; direction wind blows *from* |
 | 6 | Wind speed | Knots; optional `G` gust; trailing `E` (see below) |
@@ -79,7 +79,7 @@ offshore." The skill must not confuse them:
   visible in the distance from that direction. The station itself may have full
   visibility - report it that way.
 
-Example: `PC 15 S12E 2FT CHP F BNK DSNT SW` = partly cloudy, 15 nm visibility
+Example: `PC 15 S12E 2FT CHP F BNK DSNT SW` = partly cloudy, visibility 15 nm
 (no fog at the station), S wind ~12 kn estimated, 2 ft choppy seas; a distant
 fog bank is visible to the SW.
 
@@ -91,10 +91,13 @@ with a different shape:
 `<Station> <Time UTC> <Sky layers> <Temperature C> <Dew point C>`
 
 - **Time**: 4-digit UTC, e.g. `2030`.
-- **Sky layers**: cloud described in layers as `<amount> <height>`, where amount
-  is `CLR` clear, `FEW` few (1-2 eighths), `SCT` scattered (3-4), `BKN` broken
-  (5-7), `OVC` overcast (8 eighths); height in hundreds of feet. `ABV 25` means
-  cloud above 2500 ft. Example: `CLD EST 15 FEW 25 FEW OVC ABV 25`.
+- **Sky layers**: Read a reported cloud base as `<height> <amount>`. Height is
+  in hundreds of feet above ground. `FEW` means few clouds (1–2 eighths of
+  the sky), `SCT` scattered (3–4), `BKN` broken (5–7), `OVC` overcast
+  (8 eighths), and `CLR` clear sky.
+  Higher layers use `<amount> ABV 25` without an exact base height.
+  For example, `CLD EST 15 FEW 25 FEW OVC ABV 25` means few clouds at
+  1,500 ft, few at 2,500 ft, and overcast above 2,500 ft.
 - **Temperature** and **Dew point**: whole degrees Celsius.
 
 This skill's main job is the standard 9-group report. Only decode a
@@ -104,26 +107,25 @@ or pastes one.
 ## Worked examples
 
 `CAPE BEALE  CLDY 06F NW09E 2FT CHP LO SW`
-Cloudy; 6 nm visibility in fog; NW wind ~9 kn (estimated); seas 2 ft, choppy;
-low swell from the SW.
+Cloudy with visibility of 6 nm in fog. NW wind ~9 kn (estimated), 2 ft
+choppy seas and low swell from the SW.
 
 `BOAT BLUFF  X 1/4F NW02E RPLD`
-Sky obscured; 1/4 nm visibility in fog; NW wind ~2 kn (estimated); rippled seas;
-no swell reported.
+Sky obscured with visibility of 1/4 nm in fog. NW wind ~2 kn
+(estimated) and rippled seas. No swell reported.
 
 `CARMANAH  OVC 15 SW E22G30 2FT CHP LO-MOD SW OCNL RW-`
-Overcast; 15 nm visibility; light snow shower; E wind 22 kn gusting 30; seas
-2 ft, choppy; low-to-moderate swell from the SW; occasional light rain showers.
+Overcast with visibility of 15 nm and a light snow shower. E wind 22 kn
+gusting to 30, with 2 ft choppy seas and low-to-moderate swell from the SW.
+Occasional light rain showers.
 
 `ESTEVAN  PC 15 NE20E 4FT MDT LO SW 1025.0R`
-Partly cloudy; 15 nm visibility; NE wind ~20 kn (estimated); seas 4 ft,
-moderate; low SW swell; pressure 1025.0 mb and rising.
+Partly cloudy with visibility of 15 nm. NE wind ~20 kn (estimated), 4 ft
+moderate seas and low SW swell. Pressure 1025.0 mb and rising.
 
 ## Edge cases and gotchas
 
-- **`N/A` or blank**: station not reporting - almost always outside daylight
-  observing hours (stations report roughly every 3 hours during daylight). Say
-  so plainly; do not invent data.
+- **`N/A` or blank**: report the observation as unavailable. The code gives no cause.
 - **`SW` ambiguity**: in the weather-element slot it is *snow shower*; in the
   swell slot it is the *southwest* direction. Position disambiguates.
 - **`MOD` vs `MDT`**: both mean moderate. `MOD` also appears as a swell height.
