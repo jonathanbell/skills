@@ -1,8 +1,10 @@
 ---
 name: prd
 description: >-
-  Generate high-quality Product Requirements Documents (PRDs) for software
-  systems and AI-powered features. Includes user stories, technical
+  Writes product requirements documents (PRDs) for software products and
+  AI-powered features. Use when asked to "write a PRD", "document requirements",
+  "plan a feature", define project scope, or turn an idea into a technical
+  specification. Includes user stories, acceptance criteria, technical
   specifications, and risk analysis.
 ---
 
@@ -14,18 +16,6 @@ Design comprehensive, production-grade Product Requirements Documents (PRDs)
 that bridge the gap between business vision and technical execution. This skill
 works for modern software systems, ensuring that requirements are clearly
 defined.
-
-## When to Use
-
-Use this skill when:
-
-- Starting a new product or feature development cycle
-- Translating a vague idea into a concrete technical specification
-- Defining requirements for AI-powered features
-- Stakeholders need a unified "source of truth" for project scope
-- User asks to "write a PRD", "document requirements", or "plan a feature"
-
----
 
 ## Operational Workflow
 
