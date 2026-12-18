@@ -38,8 +38,12 @@ Examples: `/cross-review 123`, `/cross-review 123 codex` (Claude Code),
 
 ## 1. Run the reviews
 
+Resolve `scripts/run_reviews.sh` relative to the directory containing this
+`SKILL.md`. Use the script's quoted absolute path in the command below. Keep the
+PR's repository as the working directory.
+
 ```bash
-bash <this-skill-dir>/scripts/run_reviews.sh <pr> [claude|codex]
+bash scripts/run_reviews.sh <pr> [claude|codex]
 ```
 
 - It takes 2-30 minutes, depending on PR size. In Claude Code, run it in the

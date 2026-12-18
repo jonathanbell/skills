@@ -24,6 +24,12 @@ Guide the user through creating a new agent skill following the
 [Agent Skills specification](https://agentskills.io/specification). Follow each
 step in order.
 
+## Path resolution
+
+Resolve bundled scripts, references, and assets relative to the directory
+containing this `SKILL.md`. Use quoted absolute paths when running scripts. Keep
+the user's working directory unless the task requires a different one.
+
 ## Step 1: Understand the Skill
 
 Gather requirements before writing anything.
@@ -260,7 +266,8 @@ Use for workflow automation that benefits from structured Python.
 ```
 
 - Output structured JSON for agent consumption
-- Run from the **repository root**, not the skill directory
+- Include the path resolution instructions above in skills that run scripts.
+  Specify a working directory only when the script requires one.
 - Document the script's interface in SKILL.md (arguments, output format)
 - Handle errors explicitly — don't punt to the agent
 
@@ -277,7 +284,9 @@ specific licensing requirements.
 
 ## Step 6: Validate the Skill
 
-Run the validation script to catch issues early:
+Resolve `scripts/quick-validate.py` relative to this skill's `SKILL.md`. Use its
+absolute path in the command below. Resolve the target skill directory from the
+user's working directory.
 
 ```bash
 uv run scripts/quick-validate.py <path/to/skill-directory>

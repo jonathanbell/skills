@@ -58,7 +58,8 @@ iterate-pr/
   ```
 
 - Invoked with `uv run scripts/script_name.py`
-- Scripts run from the **repository root**, not the skill directory
+- Run scripts by absolute path in the user's working directory unless the
+  workflow requires a different directory.
 - Scripts output structured JSON for agent consumption
 - Scripts handle errors explicitly — don't punt to the agent
 - SKILL.md includes a fallback section for when scripts fail
@@ -238,8 +239,9 @@ Returns JSON:
 **Problem:** SKILL.md references a hardcoded path like
 `plugins/my-plugin/skills/my-skill/scripts/tool.py`.
 
-**Fix:** Use paths relative to the skill directory, like `scripts/tool.py`.
-Every Agent Skills runtime resolves them from there.
+**Fix:** Write paths like `scripts/tool.py` relative to the directory containing
+`SKILL.md`. Tell the agent to resolve the script to a quoted absolute path
+before running it. The shell resolves relative paths from its working directory.
 
 ### First/Second Person Descriptions
 
