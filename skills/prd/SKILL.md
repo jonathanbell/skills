@@ -5,7 +5,8 @@ description: >-
   AI-powered features. Use when asked to "write a PRD", "document requirements",
   "plan a feature", define project scope, or turn an idea into a technical
   specification. Includes user stories, acceptance criteria, technical
-  specifications, and risk analysis.
+  specifications, and risk analysis. Skip implementation plans, task
+  breakdowns, and code design for an already-scoped feature.
 ---
 
 # Product Requirements Document (PRD)
