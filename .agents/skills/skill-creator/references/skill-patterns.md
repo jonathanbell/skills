@@ -57,7 +57,7 @@ iterate-pr/
   # ///
   ```
 
-- Invoked with `uv run ${CLAUDE_SKILL_ROOT}/scripts/script_name.py`
+- Invoked with `uv run scripts/script_name.py`
 - Scripts run from the **repository root**, not the skill directory
 - Scripts output structured JSON for agent consumption
 - Scripts handle errors explicitly — don't punt to the agent
@@ -146,7 +146,7 @@ Fix GitHub issue $ARGUMENTS following our coding standards.
   `ARGUMENTS: <value>`
 
 **Note:** These features are Claude Code extensions. See
-`${CLAUDE_SKILL_ROOT}/references/claude-code-extensions.md`.
+`references/claude-code-extensions.md`.
 
 ## Anti-Patterns
 
@@ -216,8 +216,8 @@ development history, and setup guides.
 
 ### Scripts Without Documentation
 
-**Problem:** SKILL.md says `uv run ${CLAUDE_SKILL_ROOT}/scripts/tool.py` but
-doesn't document what arguments it takes or what it outputs.
+**Problem:** SKILL.md says `uv run scripts/tool.py` but doesn't document what
+arguments it takes or what it outputs.
 
 **Fix:** Document every script's interface in SKILL.md:
 
@@ -225,7 +225,7 @@ doesn't document what arguments it takes or what it outputs.
 ### `scripts/tool.py`
 Fetches X and returns structured data.
 ```bash
-uv run ${CLAUDE_SKILL_ROOT}/scripts/tool.py --flag VALUE
+uv run scripts/tool.py --flag VALUE
 ```
 Returns JSON:
 ```json
@@ -238,8 +238,8 @@ Returns JSON:
 **Problem:** SKILL.md references a hardcoded path like
 `plugins/my-plugin/skills/my-skill/scripts/tool.py`.
 
-**Fix:** Always use `${CLAUDE_SKILL_ROOT}/scripts/tool.py`. The variable
-resolves to the skill's directory regardless of where the agent runs from.
+**Fix:** Use paths relative to the skill directory, like `scripts/tool.py`.
+Every Agent Skills runtime resolves them from there.
 
 ### First/Second Person Descriptions
 

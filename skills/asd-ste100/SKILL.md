@@ -14,7 +14,7 @@ description: >-
 Read a source and present it in ASD-STE100 Simplified Technical English (STE),
 Issue 9.
 
-Input: $ARGUMENTS
+Input: the source the user gives with the request.
 
 ## Step 1: Get the Source
 

@@ -5,8 +5,7 @@ description: >-
   AI-powered features. Use when asked to "write a PRD", "document requirements",
   "plan a feature", define project scope, or turn an idea into a technical
   specification. Includes user stories, acceptance criteria, technical
-  specifications, and risk analysis. Skip implementation plans, task
-  breakdowns, and code design for an already-scoped feature.
+  specifications, and risk analysis.
 ---
 
 # Product Requirements Document (PRD)
@@ -81,7 +80,7 @@ Use the sections that apply to the product.
 ### 3. AI System Requirements (If Applicable)
 
 - **Tool Requirements**: What tools and APIs are needed?
-- **Output Requirements**: Define the required accuracy and supporting evidence.
+- **Output Requirements**: Define the required supporting evidence.
 
 ### 4. Technical Specifications
 
@@ -112,14 +111,14 @@ Use the sections that apply to the product.
 
 ## Example: Intelligent Search System
 
-The targets below are illustrative proposals for a documentation-search pilot.
+The target below is an illustrative proposal for a documentation-search pilot.
 
 ### 1. Executive Summary
 
 Developers spend time guessing keywords to find answers in internal docs. Give
 them a direct answer with a link to the supporting passage. In the pilot, aim to
 reduce median time to a correct answer by 50% against keyword search on the same
-tasks. Aim for at least 95% of citations to support the answer.
+tasks.
 
 ### 2. User Experience & Functionality
 
@@ -151,5 +150,5 @@ the same query with two accounts that have different document access.
 
 A stale index can cite a superseded API behavior. Test a documentation change
 before rollout and verify that the answer cites the revised passage. Start with
-one API team. Expand when the pilot meets both proposed targets and the access
+one API team. Expand when the pilot meets the proposed target and the access
 tests pass.
