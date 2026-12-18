@@ -8,7 +8,7 @@ Quick validation script for Agent Skills.
 Validates SKILL.md frontmatter, naming conventions, and directory structure.
 
 Usage:
-    uv run quick_validate.py <skill_directory>
+    uv run quick-validate.py <skill_directory>
 
 Returns exit code 0 on success, 1 on failure. Outputs JSON with validation results.
 """
@@ -166,7 +166,7 @@ def validate_skill(skill_path: Path) -> tuple[bool, list[str], list[str]]:
 
 def main() -> None:
     if len(sys.argv) != 2:
-        print("Usage: uv run quick_validate.py <skill_directory>", file=sys.stderr)
+        print("Usage: uv run quick-validate.py <skill_directory>", file=sys.stderr)
         sys.exit(1)
 
     skill_path = Path(sys.argv[1]).resolve()

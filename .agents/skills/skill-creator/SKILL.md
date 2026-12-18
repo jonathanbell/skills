@@ -235,7 +235,7 @@ Include a LICENSE file in the skill directory when vendoring content with specif
 Run the validation script to catch issues early:
 
 ```bash
-uv run ${CLAUDE_SKILL_ROOT}/scripts/quick_validate.py <path/to/skill-directory>
+uv run "${CLAUDE_SKILL_ROOT:-.agents/skills/skill-creator}/scripts/quick-validate.py" <path/to/skill-directory>
 ```
 
 The script checks frontmatter format, required fields, naming rules, and common mistakes. Fix any errors and re-run until validation passes.
@@ -289,7 +289,7 @@ Run through this checklist before finishing:
 - [ ] Documented in SKILL.md
 
 ### Validation
-- [ ] `uv run ${CLAUDE_SKILL_ROOT}/scripts/quick_validate.py` passes
+- [ ] The `quick-validate.py` command in Step 6 passes
 - [ ] Tested with a real usage scenario
 
 Report any issues found and fix them before completing.
