@@ -59,3 +59,47 @@ doesn't appear, restart Codex.
 
 Place the skill folder wherever the runtime loads skills from - consult its docs
 for the path.
+
+## Formatting Markdown
+
+Run these commands from the repository root with Make and Node.js 22 or newer
+installed. `npx` downloads the pinned tool versions on first use.
+
+- `make format` formats Markdown with Prettier and reports any remaining
+  markdownlint issues.
+- `make lint` checks Markdown rules and formatting without changing files.
+
+Both commands cover `.md` files throughout the repository, including
+`.agents/skills/`. Prose wraps at 80 characters. Tables, code blocks, and long
+links can exceed that width. Prettier preserves the layout inside fenced
+examples.
+
+## Validating skills
+
+With Make and [uv](https://docs.astral.sh/uv/) installed, run `make validate`
+from the repository root. It checks each skill directory in `skills/` and
+`.agents/skills/` for a valid `SKILL.md`, naming, and directory structure. It
+reports all results before exiting. Errors fail the command. Warnings are
+advisory.
+
+### Validate before committing
+
+Enable the pre-commit hook once per clone from the repository root.
+
+```bash
+git config --local core.hooksPath .githooks
+git hook run pre-commit
+```
+
+The hook runs `make validate` and `make lint` on a temporary copy of the Git
+index. Either check can block the commit. The hook leaves your files and staging
+choices untouched.
+
+If Markdown checks fail, run `make format` from the repository root. It formats
+all Markdown files, including unstaged edits. Fix any remaining markdownlint
+issues manually and run `make lint`. Review the changes, stage the intended
+fixes, and retry the commit.
+
+Setting `core.hooksPath` changes the active hook directory for this clone. If
+you already use custom hooks, call `.githooks/pre-commit` from your existing
+pre-commit hook and propagate its exit status instead.

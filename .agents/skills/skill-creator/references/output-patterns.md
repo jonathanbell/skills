@@ -4,7 +4,8 @@ Patterns for producing consistent, high-quality output from skills.
 
 ## Template Pattern
 
-Provide templates when the skill must produce a specific format. Match strictness to requirements.
+Provide templates when the skill must produce a specific format. Match
+strictness to requirements.
 
 **Strict (for API responses, reports, data formats):**
 
@@ -76,7 +77,8 @@ Use UTC timestamps consistently across report generation
 Follow this style: type(scope): brief description, then detailed explanation.
 ````
 
-Examples help agents understand desired style and detail level more clearly than descriptions alone.
+Examples help agents understand desired style and detail level more clearly than
+descriptions alone.
 
 ## Decision Table Pattern
 

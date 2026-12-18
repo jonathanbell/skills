@@ -126,20 +126,20 @@ The targets below are illustrative proposals for a documentation-search pilot.
 
 ### 1. Executive Summary
 
-Developers spend time guessing keywords to find answers in internal docs.
-Give them a direct answer with a link to the supporting passage. In the pilot,
-aim to reduce median time to a correct answer by 50% against keyword search
-on the same tasks. Aim for at least 95% of citations to support the answer.
+Developers spend time guessing keywords to find answers in internal docs. Give
+them a direct answer with a link to the supporting passage. In the pilot, aim to
+reduce median time to a correct answer by 50% against keyword search on the same
+tasks. Aim for at least 95% of citations to support the answer.
 
 ### 2. User Experience & Functionality
 
-**Story.** As a developer integrating an API, I want to ask a question in my
-own words so I can find and verify the documented behavior.
+**Story.** As a developer integrating an API, I want to ask a question in my own
+words so I can find and verify the documented behavior.
 
-**Acceptance criteria**
+#### Acceptance criteria
 
-- Given an answer in a document the developer can read, the response links
-  to the passage that supports it.
+- Given an answer in a document the developer can read, the response links to
+  the passage that supports it.
 - Given a question with no supporting passage in accessible documents, the
   response says that it could not find an answer.
 
@@ -154,13 +154,13 @@ each citation against its passage and records unsupported answers separately.
 
 ### 4. Technical Specifications
 
-Send the query to the documentation index under the developer's identity.
-Pass only accessible passages and their source links to the answer generator.
-Test the same query with two accounts that have different document access.
+Send the query to the documentation index under the developer's identity. Pass
+only accessible passages and their source links to the answer generator. Test
+the same query with two accounts that have different document access.
 
 ### 5. Risks & Roadmap
 
 A stale index can cite a superseded API behavior. Test a documentation change
-before rollout and verify that the answer cites the revised passage. Start
-with one API team. Expand when the pilot meets both proposed targets and
-the access tests pass.
+before rollout and verify that the answer cites the revised passage. Start with
+one API team. Expand when the pilot meets both proposed targets and the access
+tests pass.

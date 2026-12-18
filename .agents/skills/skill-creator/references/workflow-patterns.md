@@ -4,7 +4,8 @@ Patterns for structuring multi-step workflows and decision logic in skills.
 
 ## Sequential Workflows
 
-Break complex tasks into numbered steps. Give an overview early in SKILL.md so the agent knows the full process before starting.
+Break complex tasks into numbered steps. Give an overview early in SKILL.md so
+the agent knows the full process before starting.
 
 ```markdown
 Filling a PDF form involves these steps:
@@ -76,6 +77,7 @@ Use a validate-fix-repeat pattern for tasks where output quality matters:
 ```
 
 This pattern works for:
+
 - Code generation (lint → fix → re-lint)
 - Document editing (validate XML → fix → re-validate)
 - Data processing (check schema → fix → re-check)
@@ -83,7 +85,8 @@ This pattern works for:
 
 ## Plan-Validate-Execute
 
-For complex, high-stakes tasks, have the agent create a plan file before executing:
+For complex, high-stakes tasks, have the agent create a plan file before
+executing:
 
 ```markdown
 1. Analyze the input and generate `changes.json` with planned modifications
@@ -94,9 +97,11 @@ For complex, high-stakes tasks, have the agent create a plan file before executi
 ```
 
 Benefits:
+
 - Catches errors before changes are applied
 - Machine-verifiable intermediate output
 - Agent can iterate on the plan without touching originals
 - Clear debugging — error messages point to specific plan entries
 
-Use this pattern for: batch operations, destructive changes, complex data transformations.
+Use this pattern for: batch operations, destructive changes, complex data
+transformations.

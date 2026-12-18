@@ -13,8 +13,11 @@
 
 ## Verification
 
-From the repository root, validate each changed skill. Replace `skills/cross-review`
-with the path to the skill you changed.
+Use `make format` to wrap Markdown prose at 80 characters and run markdownlint.
+Use `make lint` to check Markdown without editing files.
+
+Run `make validate` from the repository root to check all skills. To check a
+single skill, replace `skills/cross-review` with its directory in this command.
 
 ```bash
 uv run .agents/skills/skill-creator/scripts/quick-validate.py skills/cross-review

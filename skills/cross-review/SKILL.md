@@ -55,14 +55,15 @@ Output is one status line per reviewer, then `out: <dir>`:
 
 - `ok`: output is in `<dir>/<reviewer>.md`.
 - `failed (exit N)` or `failed (no review output)`: read the last lines of
-  `<dir>/<reviewer>.log`, tell the user why, and continue with the other reviewer.
+  `<dir>/<reviewer>.log`, tell the user why, and continue with the other
+  reviewer.
 - `skipped (not installed)`: mention it in the report header.
 - `note: local HEAD is not the PR head.`: Codex read surrounding files from a
   different checkout. Be skeptical of Codex findings that depend on code outside
   the diff.
 
-Use reviewer findings only from reviewers marked `ok`. If every reviewer
-fails, report that the review could not be completed and stop.
+Use reviewer findings only from reviewers marked `ok`. If every reviewer fails,
+report that the review could not be completed and stop.
 
 ## 2. Read the outputs
 

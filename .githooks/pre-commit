@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+# Check exactly what Git will commit, including partially staged files.
+snapshot=$(mktemp -d)
+trap 'rm -rf "$snapshot"' EXIT
+git checkout-index --all --ignore-skip-worktree-bits --prefix="$snapshot/"
+make -C "$snapshot" -f "$PWD/Makefile" validate
+if ! make -C "$snapshot" -f "$PWD/Makefile" lint; then
+  cat >&2 <<'EOF'
+Commit blocked. Markdown checks failed.
+Run `make format` from the repository root to format all Markdown files.
+Fix any remaining markdownlint issues manually, then run `make lint`.
+Review the changes, stage the intended fixes, and retry the commit.
+EOF
+  exit 1
+fi

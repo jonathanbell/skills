@@ -18,14 +18,14 @@ Input: $ARGUMENTS
 
 ## Step 1: Get the Source
 
-| Source                                        | How to read it                                                                                     |
-| --------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Public URL                                    | See "Public URL" below                                                                             |
-| URL behind a login (Confluence, Google, Jira) | The matching MCP server, connector or CLI. If none works, ask the user to paste the content        |
-| Local text, Markdown or PDF file              | Read                                                                                               |
-| `.docx`, `.doc` or `.rtf` file                | `textutil -convert txt -stdout <file>` (macOS)                                                     |
-| Pasted text                                   | Use it as-is                                                                                       |
-| Nothing in Input or the user's message        | Ask the user for a URL, file or text                                                               |
+| Source                                        | How to read it                                                                              |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Public URL                                    | See "Public URL" below                                                                      |
+| URL behind a login (Confluence, Google, Jira) | The matching MCP server, connector or CLI. If none works, ask the user to paste the content |
+| Local text, Markdown or PDF file              | Read                                                                                        |
+| `.docx`, `.doc` or `.rtf` file                | `textutil -convert txt -stdout <file>` (macOS)                                              |
+| Pasted text                                   | Use it as-is                                                                                |
+| Nothing in Input or the user's message        | Ask the user for a URL, file or text                                                        |
 
 ### Public URL
 
@@ -63,18 +63,19 @@ Apply these rules to all output text, headings included.
 
 ### Words
 
-- Look up general words in Part 2 of the [Issue 9 reference PDF](references/ASD-STE100_ISSUE9.pdf).
-  For each entry, check the approved meaning and part of speech. Part 1 covers
-  the writing rules. ASD's usage terms are on PDF page 2. Copies are also
-  available from the [publisher](https://www.asd-ste100.org/STE_downloads.html#article02-2l).
+- Look up general words in Part 2 of the
+  [Issue 9 reference PDF](references/ASD-STE100_ISSUE9.pdf). For each entry,
+  check the approved meaning and part of speech. Part 1 covers the writing
+  rules. ASD's usage terms are on PDF page 2. Copies are also available from the
+  [publisher](https://www.asd-ste100.org/STE_downloads.html#article02-2l).
 - Keep "approximately" for an estimate, as in "approximately 20 minutes".
-  "About" is approved in the sense of "concerned with". "Check" is approved
-  as a noun, as in "do a check of the pump".
+  "About" is approved in the sense of "concerned with". "Check" is approved as a
+  noun, as in "do a check of the pump".
   [Official STE FAQ](https://www.asd-ste100.org/STE_faq.html)
 - Use the same word for the same thing every time. Do not use synonyms.
 - Do not use idioms, slang or contractions.
-- Preserve literal product names, API identifiers, commands, and UI labels.
-  For other specialized vocabulary, use technical nouns and technical verbs
+- Preserve literal product names, API identifiers, commands, and UI labels. For
+  other specialized vocabulary, use technical nouns and technical verbs
   established in the subject's documentation or glossary. Apply the Issue 9
   rules for the relevant category and write the surrounding prose in STE.
 - Do not use more than 3 nouns in a row. Example: "database connection pool
@@ -84,8 +85,8 @@ Apply these rules to all output text, headings included.
 
 ### Verbs
 
-- Use the active voice. In descriptive text, passive voice is allowed when
-  the person or thing that does the action is unknown.
+- Use the active voice. In descriptive text, passive voice is allowed when the
+  person or thing that does the action is unknown.
 - Use only simple tenses: present, past and future.
 - Do not use phrasal verbs. Example: "set up" becomes "install" or "configure".
 - Do not use "-ing" verb forms, except in technical terms.
@@ -132,8 +133,8 @@ Do a check of each sentence:
 - [ ] Facts, numbers, code blocks, commands and URLs are exactly as in the
       source. Make relative URLs absolute. Do not add facts.
 - [ ] Quotes and style examples (good or bad) are exactly as in the source.
-- [ ] Literal names and identifiers match the source. Technical nouns and
-      verbs have the documented meaning for this subject.
+- [ ] Literal names and identifiers match the source. Technical nouns and verbs
+      have the documented meaning for this subject.
 
 If the source is not clear, say so. Do not guess.
 
@@ -191,7 +192,7 @@ STE:
 
 ### Last Line
 
-End with a short note on vocabulary verification. If the official dictionary
-was unavailable, use: _STE-style output. Not checked against the official
-ASD-STE100 dictionary._ If you used it, describe the actual scope of the
-check, including any entries that remain unverified.
+End with a short note on vocabulary verification. If the official dictionary was
+unavailable, use: _STE-style output. Not checked against the official ASD-STE100
+dictionary._ If you used it, describe the actual scope of the check, including
+any entries that remain unverified.
