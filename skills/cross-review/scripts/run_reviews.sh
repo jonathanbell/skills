@@ -12,7 +12,6 @@ set -euo pipefail
 
 readonly EX_USAGE=64
 readonly CLAUDE_LEVEL="high"
-readonly CODEX_MODEL="gpt-6.2-astra"
 readonly CODEX_EFFORT="xhigh"
 readonly PR_FIELDS="number,title,body,url,baseRefName,headRefName,headRefOid,comments,reviews"
 
@@ -95,7 +94,8 @@ EOF
   )
 
   # Diff goes in on stdin because the read-only sandbox has no network.
-  gh pr diff "$pr" | codex exec -m "$CODEX_MODEL" \
+  # Model comes from the user's Codex config.
+  gh pr diff "$pr" | codex exec \
     -c "model_reasoning_effort=$CODEX_EFFORT" \
     -s read-only --ephemeral -o "$out/codex.md" "$prompt" \
     >"$out/codex.log" 2>&1

@@ -2,7 +2,7 @@
 name: cross-review
 description: >-
   Cross-review a GitHub pull request with two independent AI reviewers. Starts
-  fresh Claude Code (`/code-review high`) and Codex (`gpt-6.2-astra`, xhigh)
+  fresh Claude Code (`/code-review high`) and Codex (configured model, xhigh)
   sessions in parallel, gathers the PR's existing comments, then merges and
   de-dupes everything into one numbered report the user can act on ("fix 2, 5").
   Use whenever the user asks to cross-review, double-review, dual-review or get
