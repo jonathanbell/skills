@@ -62,7 +62,7 @@ Use concrete, measurable criteria. Avoid "fast", "easy", or "intuitive".
 
 # Concrete (GOOD)
 + The search must return results within 200ms for a 10k record dataset.
-+ The search algorithm must achieve >= 85% Precision@10 in benchmark evals.
++ The search algorithm must achieve at least 85% Precision@10 on the reference dataset.
 + A keyboard user can focus each search result with Tab and open it with Enter.
 ```
 
@@ -90,7 +90,7 @@ Use the sections that apply to the product.
 ### 3. AI System Requirements (If Applicable)
 
 - **Tool Requirements**: What tools and APIs are needed?
-- **Evaluation Strategy**: How to measure output quality and accuracy.
+- **Output Requirements**: Define the required accuracy and supporting evidence.
 
 ### 4. Technical Specifications
 
@@ -109,8 +109,7 @@ Use the sections that apply to the product.
 
 ### DO (Always)
 
-- **Define Testing**: For AI systems, specify how to test and validate output
-  quality.
+- **Define Quality**: Set measurable targets for AI-generated answers.
 - **Iterate**: Present a draft and ask for feedback on specific sections.
 
 ### DON'T (Avoid)
@@ -148,9 +147,8 @@ outside its scope.
 
 ### 3. AI System Requirements
 
-The answer generator uses the documentation search API. Test with 50 labeled
-questions covering both answerable and unanswerable cases. A reviewer checks
-each citation against its passage and records unsupported answers separately.
+The answer generator uses the documentation search API. Each citation must link
+to a passage that supports the answer.
 
 ### 4. Technical Specifications
 

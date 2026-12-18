@@ -13,8 +13,5 @@ venv/
 .idea/
 *.swp
 
-# Skill-creator workspaces (test artifacts, not part of the skill)
-*-workspace/
-
 # Local Claude Code state
 .claude/

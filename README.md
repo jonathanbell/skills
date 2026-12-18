@@ -4,9 +4,9 @@ A collection of personal agent skills 🛠️
 
 [![Play Gangstarr music video](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWbX2BpzkJ2WM_hBSzBDULhJ1chyHGhYyceGndVYWLWAsJsAzHmWt7xi2V)](https://www.youtube.com/watch?v=8KgtGs1ny0k)
 
-Each skill follows the open Agent Skills format: a folder containing a SKILL.md
-(markdown with YAML frontmatter) plus optional references/, scripts/, and
-evals/. The format is portable across any agent runtime that supports it.
+Each skill follows the open Agent Skills format. Its folder contains a
+`SKILL.md` file with YAML frontmatter and may include `references/` and
+`scripts/` directories. You can use it in any runtime that supports the format.
 
 ## Installing a skill
 
