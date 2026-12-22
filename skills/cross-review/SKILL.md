@@ -4,8 +4,8 @@ description: >-
   Cross-review a GitHub pull request with two independent AI reviewers. Starts
   fresh Claude Code (`/code-review high`) and Codex (configured model, xhigh)
   sessions in parallel, gathers the PR's existing comments, then merges and
-  de-dupes everything into one numbered report the user can act on ("fix 2, 5").
-  Use whenever the user asks to cross-review, double-review, dual-review or get
+  de-dupes everything into one numbered report the user can act on ("fix 2, 5"),
+  then interviews the user about each finding with a select list. Use whenever the user asks to cross-review, double-review, dual-review or get
   a second opinion on a PR, wants Claude and Codex (or "both models") to review
   PR #N, or gives a PR number with `claude` or `codex` to pick one reviewer. Not
   for a quick single-model review of the local diff, which `/code-review`
@@ -26,6 +26,11 @@ orchestrate, merge and report, not to review.
 
 The script checks all of these and exits with a message if one is missing. Relay
 that message and stop.
+
+The interview (step 5) needs a structured question tool. Codex has
+`request_user_input` in Default mode only with
+`features.default_mode_request_user_input = true` in its `config.toml`. Without
+a tool, the user replies in free text.
 
 ## Inputs
 
@@ -118,7 +123,24 @@ No preamble or closing summary. Keep the numbers stable for the rest of the
 conversation so the user can refer to them. If nothing survives, print the
 header and `No findings.`
 
-## 5. Act on the user's calls
+## 5. Interview
+
+Right after the report, ask about every finding, most severe first, with the
+runtime's structured question tool (`AskUserQuestion` in Claude Code,
+`request_user_input` in Codex). Without one, stop after the report.
+
+- One question per finding, at most 3 per call (the Codex limit).
+- Header: `#N [sev]`. Question: the finding's report line, so it reads alone.
+- Options: `Fix`, `Skip`, `Discuss`. Mark the one you'd pick `(Recommended)`.
+  Don't add "Other"; the tool adds a free-text choice. Treat free text, such as
+  "reply on PR", as the user's call for that item.
+- An unanswered item counts as `Skip`.
+- After all batches, explain each `Discuss` item with evidence from the code,
+  then ask `Fix` or `Skip` for it.
+- Print one line, e.g. `Fix: 1, 3 | Skip: 2 | Reply: 4`, then run step 6 for
+  every item without asking again.
+
+## 6. Act on the user's calls
 
 - **"fix N"**: make sure the PR's `headRefName` branch is checked out. If not,
   and the working tree has uncommitted changes, stop and ask, because a checkout
